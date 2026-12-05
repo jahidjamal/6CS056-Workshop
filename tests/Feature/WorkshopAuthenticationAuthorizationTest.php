@@ -24,6 +24,7 @@ class WorkshopAuthenticationAuthorizationTest extends TestCase
     public function test_validation_login_logout_and_protected_routes(): void
     {
         $user = User::factory()->create(['password' => 'Password123!']);
+        $this->get('/')->assertRedirect(route('login'));
         $this->get(route('courses.index'))->assertRedirect(route('login'));
         $this->from(route('register'))->post(route('register.store'), ['name' => '', 'email' => 'invalid', 'password' => 'Password123!', 'password_confirmation' => 'Wrong123!'])->assertSessionHasErrors(['name', 'email', 'password']);
         $this->post(route('login.attempt'), ['email' => $user->email, 'password' => 'wrong-password'])->assertSessionHasErrors('email');
