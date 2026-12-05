@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Course;
 use App\Models\Student;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -64,6 +65,7 @@ class WorkshopApiTest extends TestCase
 
     public function test_courses_api_supports_crud_and_returns_resources(): void
     {
+        $this->actingAs(User::factory()->create(), 'sanctum');
         $this->getJson('/api/courses')->assertOk()->assertJsonPath('data', []);
 
         $this->postJson('/api/courses', [
@@ -96,6 +98,7 @@ class WorkshopApiTest extends TestCase
 
     public function test_course_api_returns_json_validation_errors(): void
     {
+        $this->actingAs(User::factory()->create(), 'sanctum');
         $this->postJson('/api/courses', [
             'name' => '',
             'duration' => 0,

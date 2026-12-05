@@ -1,0 +1,2 @@
+@extends('layouts.app', ['title' => 'Login'])
+@section('content')<div class="card" style="max-width:500px;margin:auto"><h1>Login</h1><form method="POST" action="{{ route('login.attempt') }}">@csrf<label>Email<input type="email" name="email" value="{{ old('email') }}" required></label><label>Password<input type="password" name="password" required></label><button>Login</button></form></div>@endsection

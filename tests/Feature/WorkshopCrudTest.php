@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Course;
 use App\Models\Student;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -13,6 +14,7 @@ class WorkshopCrudTest extends TestCase
 
     public function test_student_crud_flow(): void
     {
+        $this->actingAs(User::factory()->create());
         $response = $this->post(route('students.store'), [
             'name' => 'Ada Lovelace', 'email' => 'ada@example.com', 'phone' => '123456789',
             'address' => 'London', 'date_of_birth' => '1815-12-10',
@@ -27,6 +29,7 @@ class WorkshopCrudTest extends TestCase
 
     public function test_course_crud_flow_and_validation(): void
     {
+        $this->actingAs(User::factory()->create());
         $this->from(route('courses.create'))->post(route('courses.store'), ['name' => '', 'duration' => 0, 'fee' => -1, 'difficulty' => 'Unknown'])->assertRedirect(route('courses.create'))->assertSessionHasErrors(['name', 'duration', 'fee', 'difficulty']);
         $this->post(route('courses.store'), ['name' => 'Laravel Basics', 'description' => 'Foundations', 'duration' => 6, 'fee' => 250, 'difficulty' => 'Easy', 'is_active' => 1])->assertRedirect(route('courses.index'));
         $course = Course::firstOrFail();
