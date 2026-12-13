@@ -10,19 +10,71 @@ use Illuminate\View\View;
 
 class StudentController extends Controller
 {
-    public function index(): View { return view('students.index', ['students' => Student::latest()->paginate(10)]); }
-    public function create(): View { return view('students.create', ['student' => new Student]); }
-    public function store(Request $request): RedirectResponse { Student::create($this->validated($request)); return to_route('students.index')->with('success', 'Student created successfully.'); }
-    public function show(Student $student): View { return view('students.show', compact('student')); }
-    public function edit(Student $student): View { return view('students.edit', compact('student')); }
-    public function update(Request $request, Student $student): RedirectResponse { $student->update($this->validated($request, $student)); return to_route('students.show', $student)->with('success', 'Student updated successfully.'); }
-    public function destroy(Student $student): RedirectResponse { $student->delete(); return to_route('students.index')->with('success', 'Student deleted successfully.'); }
-    private function validated(Request $request, ?Student $student = null): array
+    public function index(): View
     {
-        return $request->validate([
-            'name' => ['required', 'string', 'max:255'], 'email' => ['required', 'email', 'max:255', Rule::unique('students')->ignore($student)],
-            'phone' => ['required', 'string', 'max:20'], 'address' => ['nullable', 'string', 'max:500'],
-            'date_of_birth' => ['nullable', 'date', 'before_or_equal:today'],
+        return view('student.list', [
+            'students' => Student::all(),
         ]);
+    }
+
+    public function create(): View
+    {
+        return view('student.create');
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $student = Student::create($request->validate($this->rules()));
+
+        return redirect()
+            ->route('students.index')
+            ->with('success', "Student {$student->name} created successfully!");
+    }
+
+    public function show(Student $student): View
+    {
+        return view('student.detail', ['student' => $student]);
+    }
+
+    public function edit(Student $student): View
+    {
+        return view('student.edit', ['student' => $student]);
+    }
+
+    public function update(Request $request, Student $student): RedirectResponse
+    {
+        $student->update($request->validate($this->rules($student)));
+
+        return redirect()
+            ->route('students.show', $student)
+            ->with('success', 'Student updated successfully!');
+    }
+
+    public function destroy(Student $student): RedirectResponse
+    {
+        $student->delete();
+
+        return redirect()
+            ->route('students.index')
+            ->with('success', 'Student deleted successfully!');
+    }
+
+    /**
+     * Validation rules shared by store and update.
+     *
+     * @return array<string, mixed>
+     */
+    private function rules(?Student $student = null): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'email' => [
+                'required', 'email', 'max:255',
+                Rule::unique('students')->ignore($student?->id),
+            ],
+            'phone' => 'required|string|max:20',
+            'address' => 'nullable|string|max:500',
+            'date_of_birth' => 'nullable|date',
+        ];
     }
 }
