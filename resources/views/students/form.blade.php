@@ -1,1 +1,17 @@
-<form method="POST" action="{{ $action }}">@csrf @if($method !== 'POST') @method($method) @endif<label>Name<input name="name" value="{{ old('name',$student->name) }}" required></label><label>Email<input type="email" name="email" value="{{ old('email',$student->email) }}" required></label><label>Phone<input name="phone" value="{{ old('phone',$student->phone) }}" required></label><label>Address<textarea name="address">{{ old('address',$student->address) }}</textarea></label><label>Date of birth<input type="date" name="date_of_birth" value="{{ old('date_of_birth',optional($student->date_of_birth)->format('Y-m-d')) }}"></label><div class="actions"><button>{{ $method === 'POST' ? 'Create' : 'Update' }} Student</button><a href="{{ route('students.index') }}">Cancel</a></div></form>
+<form method="POST" action="{{ $action }}" class="flex flex-col gap-5">
+    @csrf
+    @if($method !== 'POST')
+        @method($method)
+    @endif
+
+    <x-form-input name="name" label="Name" :value="$student->name" required />
+    <x-form-input name="email" label="Email" type="email" :value="$student->email" required />
+    <x-form-input name="phone" label="Phone" :value="$student->phone" required />
+    <x-form-textarea name="address" label="Address" :value="$student->address" />
+    <x-form-input name="date_of_birth" label="Date of birth" type="date" :value="optional($student->date_of_birth)->format('Y-m-d')" />
+
+    <div class="flex flex-col gap-3 sm:flex-row">
+        <x-primary-button>{{ $method === 'POST' ? 'Create' : 'Update' }} Student</x-primary-button>
+        <x-secondary-link href="{{ route('students.index') }}">Cancel</x-secondary-link>
+    </div>
+</form>
