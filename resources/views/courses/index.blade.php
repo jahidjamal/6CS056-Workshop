@@ -129,9 +129,9 @@
                 <td class="px-3 py-3 whitespace-nowrap text-gray-700 lg:px-4">${course.is_active ? 'Active' : 'Inactive'}</td>
                 <td class="px-3 py-3 whitespace-nowrap lg:px-4">
                     <div class="flex items-center gap-1">
-                        <a href="/courses/${id}" class="rounded-md px-2 py-1.5 font-medium text-blue-600 hover:bg-blue-50 hover:text-blue-700">View</a>
-                        <a href="/courses/${id}/edit" class="rounded-md px-2 py-1.5 font-medium text-blue-600 hover:bg-blue-50 hover:text-blue-700">Edit</a>
-                        <form action="/courses/${id}" method="POST" onsubmit="return confirm('Are you sure you want to delete this record?')">
+                        <a href="{{ url("/courses") }}/${id}" class="rounded-md px-2 py-1.5 font-medium text-blue-600 hover:bg-blue-50 hover:text-blue-700">View</a>
+                        <a href="{{ url("/courses") }}/${id}/edit" class="rounded-md px-2 py-1.5 font-medium text-blue-600 hover:bg-blue-50 hover:text-blue-700">Edit</a>
+                        <form action="{{ url("/courses") }}/${id}" method="POST" onsubmit="return confirm('Are you sure you want to delete this record?')">
                             <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off">
                             <input type="hidden" name="_method" value="DELETE">
                             <button type="submit" class="cursor-pointer rounded-md px-2 py-1.5 font-medium text-red-600 hover:bg-red-50 hover:text-red-700">Delete</button>
